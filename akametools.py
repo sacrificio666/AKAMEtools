@@ -1,15 +1,20 @@
+# SKIDS VAO TOMAR NO CU
+
 import socket
 import requests
 import time
 import json
+import dns.resolver
 
-banner = """  ▀▓▓▀▀▀▀▀▓▓▄ ▀▓▓▀    ▀▓█▀   ▀▓▓▀▀▀▀▀▓▓▄ ▀▓▓▀▀▀▓▓▄▀▀▀▓▓▄    ▀▓▓▀▀▀▀▀▓▒▄ 
-   ▒▓      ▒▓  ▒▓      ▒▒▌    ▒▓      ▒▓  ▒▓    ▒▓    ▒▓     ▒░      ▀▀ 
-   ▒▀  ▄▄▄█▒▀  ▒▒  ▄▄▄░░▀     ▒▀  ▄▄▄█▒▀  ▒▒    ▓▒    ▓▒     ░▀  ▄▄     
-  ▄▄▀▀▀    ▄▒  ▒░▀▀  ▄▄▄     ▄▄▀▀▀    ▄▒  ▒░   ▄▒▒▄   ▒▒    ▄▄▀▀▀  ▄▄▄  
-▄▀ ▄░      ░░  ░░     ▀░░  ▄▀ ▄░      ░░  ░░          ░░  ▄▀ ▄░     ▀█░ 
- ▀ ░░      ░█  ░░      ░█   ▀ ░░      ░█  ░░          ░█   ▀ ██      ██▌
-  ▄██      ██ ▄██▄    ▄██▄   ▄██      ██ ▄██         ▄██▄   ▄██▄▄▄▄▄██▀ """
+
+banner = """              ▄░░░░░    ░░░░░    ░░░░░                   ▄░░░░░    ▄░░░░░░░░░░░░░░░░░       ▄▄░░░░░░░░░▀ 
+            ▄░░░░░░░    ░░░░░    ░░░░░                 ▄░░░░░░░    ░░░░░░░░░░░░░░░░░░     ▄░░░░░░░░░░▀   
+          ▄▒▒▒▒▒▀▄▄▄    ▒▒▒▒▒   ▄▒▒▒▒▒               ▄▒▒▒▒▒▀▄▄▄    ▒▒▒▒▒  ▄▄▄  ▄▄▄▄▄     ▒▒▒▒▒▒▀         
+        ▄▓▓▓▓▓▀▄▓▓▓▓    ▓▓▓▓▓▓▓▓▓▓▓▓▀▀             ▄▓▓▓▓▓▀▄▓▓▓▓    ▓▓▓▓▓  ▓▓▓  ▓▓▓▓▓     ▓▓▓▓▓▓▓▓▓▓      
+      ▄▄▄▄▄▄   ▄▄▄▄▄    ▄▄▄▄▄▄▄▄▄▄▄▄▄            ▄▄▄▄▄▄   ▄▄▄▄▄    ▄▄▄▄▄  ▄▄▄  ▄▄▄▄▄     ▄▄▄▄▄▄▄▄▄▄      
+    ▄░░░░░▀    ░░░░░    ░░░░░   ▀░░░░░         ▄░░░░░▀    ░░░░░    ░░░░░  ░░░  ░░░░░     ░░░░░░▄         
+  ▄▒▒▒▒▒▀▄▒▒▒▒▒▒▒▒▒▒    ▒▒▒▒▒    ▒▒▒▒▒▒      ▄▒▒▒▒▒▀▄▒▒▒▒▒▒▒▒▒▒    ▒▒▒▒▒  ▒▒▒  ▒▒▒▒▒      ▀▒▒▒▒▒▒▒▒▒▒▒▒▒▒
+▄▓▓▓▓▓▀▄▓▓▓▓▓▓▓▓▓▓▓▓    ▓▓▓▓▓    ▓▓▓▓▓▓    ▄▓▓▓▓▓▀▄▓▓▓▓▓▓▓▓▓▓▓▓    ▓▓▓▓▓       ▓▓▓▓▓        ▀▀▓▓▓▓▓▓▓▓▓▓▓"""
 
 for linha in banner.splitlines():
     print(linha)
@@ -26,13 +31,14 @@ print("[5]Vunerability scanner")
 
 slc = input("┌──(akame㉿localhost)-[~]\n└─# ")
 
+# ====================DoS===================
 if slc == "1":
     target = input("URL> ")
     while True:
         r = requests.get(target)
         print(f"[+] Status: {r.status_code}")
 
-
+# ===================DNS VIEW============================
 if slc == "2":
     print("use o nome do site nao a url, exemplo google.com!")
     tgr = input("HostName> ")
@@ -40,7 +46,7 @@ if slc == "2":
     print(f"[+] Target:{tgr}")
     print(f"[+] IP: {ip}")
 
-
+# =================IP LOOKUP===========================
 if slc == "3":
     ip2 = input("IP> ")
 
@@ -59,31 +65,49 @@ if slc == "3":
     else:
         print("[-] ERROR")
     
+# ================DNS LOOKUP========================
 
 if slc == "4":
-    target = input("Target> ")
+    target = input("Target> ").strip()
 
-    r = socket.getaddrinfo(target, None)
+    if not target:
+        print("[-] Digite um domínio.")
 
-    ips = set()
-
-    for host in r:
-
-        if host[0] == socket.AF_INET:
-            ips.add(host[4][0])
-
-        elif host[0] == socket.AF_INET6:
-            ips.add(host[4][0])
-
-    print("\n[+] IPs:")
-
-    if ips:
-        for ip in ips:
-            print(ip)
     else:
-        print("[-] Nenhum IP encontrado")
-    
-    
+        resolver = dns.resolver.Resolver()
+        resolver.timeout = 3
+        resolver.lifetime = 5
+
+        registros = ["A", "AAAA", "MX", "NS", "TXT", "CNAME", "SOA"]
+
+        for tipo in registros:
+            print(f"\n[+] {tipo}:")
+
+            try:
+                respostas = resolver.resolve(target, tipo)
+
+                for resposta in respostas:
+                    print(f"    {resposta}")
+
+            except dns.resolver.NoAnswer:
+                print("    Nenhum registro encontrado")
+
+            except dns.resolver.NXDOMAIN:
+                print("    Domínio não existe")
+                break
+
+            except dns.resolver.LifetimeTimeout:
+                print("    Tempo limite")
+
+            except dns.resolver.NoNameservers:
+                print("    Nenhum servidor DNS disponível")
+
+            except dns.exception.DNSException as erro:
+                print(f"    Erro DNS: {erro}")
+
+
+
+# ==============VUNERABILITY ANALIZER======================
 def registrar(status, vulnerabilidade):
     resul[status].append(vulnerabilidade)
 
