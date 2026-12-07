@@ -17,7 +17,7 @@ Consulta informações DNS e identifica endereços IP associados a domínios.
 Obtém informações públicas associadas a um endereço IP, como localização aproximada e provedor.
 
 **4. DNS Lookup**  
-Realiza consultas de resolução DNS. Mais funcionalidades e melhorias estão planejadas para futuras atualizações!
+Realiza consultas de resolução DNS. Mais funcionalidades
 
 **5. Vulnerability Scanner**  
 Analisa aplicações web em busca de possíveis problemas de segurança, incluindo indícios relacionados a XSS, SQL Injection, exposição de informações e configurações inseguras.
